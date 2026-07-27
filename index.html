@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Private WoW Logs</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Private WoW Logs</h1>
+        <p>Local-first combat log viewer for guild/private analysis.</p>
+      </div>
+      <div class="actions">
+        <label class="button">
+          Import Log
+          <input id="logInput" type="file" accept=".txt,.log" hidden>
+        </label>
+        <label class="button secondary">
+          Import Report
+          <input id="reportInput" type="file" accept=".json" hidden>
+        </label>
+        <button id="publishButton" class="button secondary" disabled>Publish</button>
+        <button id="exportButton" class="button secondary" disabled>Export Report</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel status-panel">
+        <div>
+          <span class="label">Report</span>
+          <strong id="reportTitle">No report loaded</strong>
+        </div>
+        <div>
+          <span class="label">Fights</span>
+          <strong id="fightCount">0</strong>
+        </div>
+        <div>
+          <span class="label">Events</span>
+          <strong id="eventCount">0</strong>
+        </div>
+        <div>
+          <span class="label">Duration</span>
+          <strong id="duration">0:00</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel sidebar">
+          <div class="section-title">Fights</div>
+          <div id="fightList" class="fight-list empty">Import a combat log to begin.</div>
+        </aside>
+
+        <section class="panel report">
+          <div class="report-header">
+            <div>
+              <span class="label">Selected Fight</span>
+              <h2 id="selectedFight">None</h2>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Report views">
+              <button class="tab active" data-view="damage">Damage</button>
+              <button class="tab" data-view="healing">Healing</button>
+              <button class="tab" data-view="deaths">Deaths</button>
+            </div>
+          </div>
+
+          <div id="summaryGrid" class="summary-grid"></div>
+          <div id="tableMount"></div>
+        </section>
+      </section>
+
+      <section class="panel publish-panel" id="publishPanel" hidden>
+        <div class="report-header">
+          <div>
+            <span class="label">GitHub Pages</span>
+            <h2>Publish Private Report</h2>
+          </div>
+          <button id="closePublishButton" class="button secondary">Close</button>
+        </div>
+        <form id="publishForm" class="publish-form">
+          <label>
+            Owner
+            <input id="githubOwner" autocomplete="off" placeholder="github-user-or-org" required>
+          </label>
+          <label>
+            Repository
+            <input id="githubRepo" autocomplete="off" placeholder="wowlogs" required>
+          </label>
+          <label>
+            Branch
+            <input id="githubBranch" autocomplete="off" value="main" required>
+          </label>
+          <label>
+            Reports Path
+            <input id="githubPath" autocomplete="off" value="reports" required>
+          </label>
+          <label class="wide">
+            Fine-Grained GitHub Token
+            <input id="githubToken" type="password" autocomplete="off" placeholder="Contents: Read and write" required>
+          </label>
+          <button class="button" type="submit">Upload JSON Report</button>
+        </form>
+        <p id="publishStatus" class="publish-status"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
